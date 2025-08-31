@@ -1,10 +1,11 @@
 import MenuItem from "./components/MenuItem"
+import OrderContent from "./components/OrderContent"
 import { menuItems } from "./data/db"
 import useOrder from "./hooks/useOrder"
 import type { MenuItemType } from "./types"
 
 function App() {
-  const { addItem } = useOrder()
+  const { order, addItem } = useOrder()
 
   return (
     <>
@@ -26,8 +27,10 @@ function App() {
           </div>
         </div>
 
-        <div>
-          <h2>Consumo</h2>
+        <div className="border border-dashed border-slate-300 p-5 rounded-lg space-y-10">
+          <OrderContent
+            order={order}
+          />
         </div>
       </main>
     </>
