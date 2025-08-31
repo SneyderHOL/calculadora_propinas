@@ -1,11 +1,12 @@
 import { formatCurrency } from "../helpers"
-import type { OrderItemType } from "../types"
+import type { OrderItemType, MenuItemType } from "../types"
 
 type OrderContentsPropsType = {
-  order: OrderItemType[]
+  order: OrderItemType[],
+  removeItem: (id: MenuItemType["id"]) => void
 }
 
-export default function OrderContent({order}: OrderContentsPropsType) {
+export default function OrderContent({order, removeItem}: OrderContentsPropsType) {
   return (
     <div>
       <h2 className='font-black text-4xl'>Consumo</h2>
@@ -26,7 +27,10 @@ export default function OrderContent({order}: OrderContentsPropsType) {
                   Cantidad: {item.quantity} - {formatCurrency(item.price * item.quantity)}
                 </p>
               </div>
-              <button className="bg-red-600 h-8 w-8 rounded-full text-white font-black">
+              <button
+                className="bg-red-600 h-8 w-8 rounded-full text-white font-black"
+                onClick={() => removeItem(item.id)}
+              >
                 X
               </button>
             </div>
