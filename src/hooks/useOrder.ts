@@ -3,6 +3,7 @@ import type { MenuItemType, OrderItemType } from "../types"
 
 export default function useOrder () {
   const [order, setOrder] = useState<OrderItemType[]>([])
+  const [tip, setTip] = useState(0)
 
   const addItem = (item: MenuItemType) => {
     const existedItem = order.find(orderItem => orderItem.id === item.id)
@@ -24,6 +25,8 @@ export default function useOrder () {
 
   return {
     order,
+    tip,
+    setTip,
     addItem,
     removeItem
   }
